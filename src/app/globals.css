@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #faf8f3;
+  --cream: #f5f0e8;
+  --gold: #c9a96e;
+  --gold-light: #e8d5a3;
+  --gold-dark: #a0793a;
+  --charcoal: #2c2c2c;
+  --espresso: #3d2b1f;
+  --beige: #ede8df;
+  --text-primary: #2c2c2c;
+  --text-secondary: #6b5c4e;
+  --text-muted: #9c8a78;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ivory);
+  color: var(--text-primary);
+  font-family: var(--font-cormorant), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Gold gradient utility */
+.gold-gradient {
+  background: linear-gradient(135deg, #c9a96e 0%, #e8d5a3 50%, #a0793a 100%);
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #c9a96e 0%, #e8d5a3 50%, #a0793a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Divider ornament */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+/* Selection */
+::selection {
+  background: var(--gold-light);
+  color: var(--espresso);
+}
+
+/* ── Logo mark glow & hover effects ──────────────────────────────── */
+
+.logo-mark {
+  transition: filter 0.45s ease, transform 0.3s ease;
+  filter: drop-shadow(0 0 3px rgba(201, 169, 110, 0.12));
+  will-change: filter;
+}
+
+/* Glow on direct hover */
+.logo-mark:hover {
+  filter:
+    drop-shadow(0 0 10px rgba(201, 169, 110, 0.55))
+    drop-shadow(0 0 4px  rgba(201, 169, 110, 0.30));
+}
+
+/* Glow when a parent Tailwind "group" is hovered — covers Navbar link wrapper */
+.group:hover .logo-mark {
+  filter:
+    drop-shadow(0 0 10px rgba(201, 169, 110, 0.55))
+    drop-shadow(0 0 4px  rgba(201, 169, 110, 0.30));
+}
+
+/* Hero badge — always has a soft ambient glow */
+.logo-mark-hero {
+  filter:
+    drop-shadow(0 0 14px rgba(201, 169, 110, 0.30))
+    drop-shadow(0 0 5px  rgba(201, 169, 110, 0.15));
+  transition: filter 0.5s ease;
+}
+.logo-mark-hero:hover {
+  filter:
+    drop-shadow(0 0 22px rgba(201, 169, 110, 0.65))
+    drop-shadow(0 0 8px  rgba(201, 169, 110, 0.35));
+}
+
+/* Shine sweep on hover — uses a pseudo keyframe approach via transform */
+@keyframes logoShimmer {
+  0%   { filter: drop-shadow(0 0 6px rgba(201, 169, 110, 0.40)) brightness(1.00); }
+  40%  { filter: drop-shadow(0 0 14px rgba(232, 213, 163, 0.70)) brightness(1.12); }
+  100% { filter: drop-shadow(0 0 6px rgba(201, 169, 110, 0.40)) brightness(1.00); }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark {
+    transition: none;
+    filter: drop-shadow(0 0 3px rgba(201, 169, 110, 0.2));
+  }
+  .logo-mark-hero {
+    filter: drop-shadow(0 0 6px rgba(201, 169, 110, 0.25));
+    transition: none;
+  }
 }

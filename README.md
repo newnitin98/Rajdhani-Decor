@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rajdhani Decor — Demo Website
 
-## Getting Started
+Premium home furnishing showroom website for **Rajdhani Decor**, Jabalpur.
 
-First, run the development server:
+**Stack:** Next.js 15 · TypeScript · Tailwind CSS · Framer Motion · Lucide Icons  
+**Status:** Demo / Pre-production
+
+---
+
+## Local Development
+
+### Prerequisites
+- Node.js 18+
+- npm 9+
+
+### Setup
 
 ```bash
+cd rajdhani-decor-demo
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+src/
+├── app/
+│   ├── globals.css           # CSS variables, global styles
+│   ├── layout.tsx            # Root layout, SEO metadata, fonts
+│   └── page.tsx              # Main page — all sections assembled
+└── components/
+    ├── Navbar.tsx             # Sticky navbar + mobile drawer
+    ├── HeroSection.tsx        # Full-screen hero
+    ├── BrandIntro.tsx         # Brand story & four pillars
+    ├── CollectionsSection.tsx # 6 product category cards
+    ├── ExperienceSection.tsx  # 5-step customer journey
+    ├── GallerySection.tsx     # Filterable portfolio grid
+    ├── WhyChooseSection.tsx   # 6 USP feature cards
+    ├── InstagramSection.tsx   # Instagram feed placeholder
+    ├── ContactSection.tsx     # Address, phones, map
+    └── Footer.tsx             # Full footer
 
-To learn more about Next.js, take a look at the following resources:
+public/
+├── favicon.svg               # SVG favicon (R monogram)
+└── og-image.jpg              # TODO: Add 1200x630 OG image
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+docs/
+├── WEBSITE_BLUEPRINT.md      # Section guide & content strategy
+├── CONTENT_REQUIREMENTS.md   # Photos & info needed from owner
+└── GRAPHIFY_NOTES.md         # Project structure for AI tooling
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Push to GitHub
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+git add .
+git commit -m "feat: Rajdhani Decor demo website"
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Create repo on GitHub first, then:
+git remote add origin https://github.com/YOUR_USERNAME/rajdhani-decor-demo.git
+git branch -M main
+git push -u origin main
+```
+
+---
+
+## Deploy to Vercel
+
+### Option A — Vercel CLI
+
+```bash
+npm i -g vercel
+vercel
+```
+
+### Option B — Vercel Dashboard
+
+1. [vercel.com](https://vercel.com) → New Project → Import GitHub repo
+2. Framework: **Next.js** (auto-detected)
+3. Click **Deploy**
+
+### Production Environment Variables
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL` | Google Maps embed for contact section |
+| `NEXT_PUBLIC_INSTAGRAM_TOKEN` | Instagram Basic Display API token |
+
+---
+
+## Key TODOs Before Going Live
+
+- [ ] Replace gradient placeholder cards with real product photos
+- [ ] Add actual showroom interior photos to Gallery
+- [ ] Embed real Google Maps iframe in ContactSection.tsx
+- [ ] Connect Instagram API for live post feed
+- [ ] Add `public/og-image.jpg` (1200×630px)
+- [ ] Collect verified customer testimonials for WhyChoose section
+- [ ] Update `metadata.metadataBase` with production domain
+- [ ] Add Privacy Policy and Terms pages
+
+See `docs/CONTENT_REQUIREMENTS.md` for the full owner checklist.
