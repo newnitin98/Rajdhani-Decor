@@ -435,7 +435,7 @@ export default function HeroSection() {
             {/* ── Stats strip ── */}
             <FadeUp
               delay={0.9}
-              className="flex flex-wrap items-center justify-center gap-6 sm:gap-14 border-t border-white/10 pt-7 sm:pt-9"
+              className="flex flex-wrap items-center justify-center gap-6 sm:gap-14 border-t border-white/10 pt-7 sm:pt-9 pb-14 sm:pb-0"
             >
               {[
                 { value: "500+", label: "Fabric Options" },
@@ -463,7 +463,7 @@ export default function HeroSection() {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.9, duration: 0.6 }}
         onClick={scrollToCollections}
-        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-white/38 hover:text-[#c9a96e] transition-colors"
+        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-1.5 text-white/38 hover:text-[#c9a96e] transition-colors"
       >
         <span className="text-[9px] tracking-[0.35em] uppercase font-sans">Scroll</span>
         <ChevronDown size={14} className="animate-bounce" />
