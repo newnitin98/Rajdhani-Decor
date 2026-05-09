@@ -435,7 +435,7 @@ export default function HeroSection() {
             {/* ── Stats strip ── */}
             <FadeUp
               delay={0.9}
-              className="flex flex-wrap items-center justify-center gap-6 sm:gap-14 border-t border-white/10 pt-7 sm:pt-9 pb-14 sm:pb-0"
+              className="flex flex-wrap items-center justify-center gap-6 sm:gap-14 border-t border-white/10 pt-7 sm:pt-9 pb-14 sm:pb-20"
             >
               {[
                 { value: "500+", label: "Fabric Options" },
